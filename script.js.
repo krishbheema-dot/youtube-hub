@@ -1,0 +1,55 @@
+
+const searchForm = document.getElementById("searchForm");
+const searchInput = document.getElementById("searchInput");
+const videoInput = document.getElementById("videoInput");
+const videoFrame = document.getElementById("videoFrame");
+const loadVideo = document.getElementById("loadVideo");
+
+// Search YouTube
+searchForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const query = searchInput.value.trim();
+
+    if (query) {
+        window.open(
+            "https://www.youtube.com/results?search_query=" +
+            encodeURIComponent(query),
+            "_blank"
+        );
+    }
+});
+
+// Load a YouTube video
+loadVideo.addEventListener("click", function() {
+    const url = videoInput.value.trim();
+
+    let videoId = "";
+
+    try {
+        const parsedUrl = new URL(url);
+
+        if (parsedUrl.hostname === "youtu.be") {
+            videoId = parsedUrl.pathname.slice(1);
+        } else if (
+            parsedUrl.hostname.includes("youtube.com")
+        ) {
+            videoId = parsedUrl.searchParams.get("v") || "";
+
+            if (parsedUrl.pathname.startsWith("/embed/")) {
+                videoId = parsedUrl.pathname.split("/")[2];
+            }
+        }
+    } catch {
+        alert("Please enter a valid YouTube URL.");
+        return;
+    }
+
+    if (!/^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+        alert("Please enter a valid YouTube video link.");
+        return;
+    }
+
+    videoFrame.src =
+        "https://www.youtube.com/embed/" + videoId;
+});
