@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>▶ YouTube Hub</h1>
+        <p>Your video destination</p>
+    </header>
+
+    <main>
+        <form id="searchForm">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search YouTube..."
+                required
+            >
+            <button type="submit">Search</button>
+        </form>
+
+        <section class="player">
+            <h2>Watch a video</h2>
+            <input
+                type="text"
+                id="videoInput"
+                placeholder="Paste a YouTube video URL"
+            >
+            <button id="loadVideo">Load Video</button>
+            <iframe
+                id="videoFrame"
+                title="YouTube video player"
+                allowfullscreen
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            ></iframe>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
